@@ -1,0 +1,20 @@
+{
+    "name": "ComfyUI MiniMax H3 Character Swap v1.5 (SAM 3.1 Mask) CUDA 13.0",
+    "imageName": "promptalchemist/comfyui-docker-new:latest",
+    "containerDiskInGb": 150,
+    "volumeInGb": 150,
+    "volumeMountPath": "/workspace",
+    "ports": "8189/http,8188/http,8888/http",
+    "dockerArgs": "bash -c 'sed -i \"s|echo \\\"Starting ComfyUI on port 8188...\\\"|[ -d /workspace/ComfyUI/custom_nodes/MaskVidExperiments ] \\|\\| git clone --depth=1 https://github.com/drozbay/MaskVidExperiments.git /workspace/ComfyUI/custom_nodes/MaskVidExperiments\\necho \\\"Starting ComfyUI on port 8188...\\\"|\" /notebooks/start.sh && exec /notebooks/start.sh'",
+    "env": [
+        {
+            "key": "MODELS_CONFIG_URL",
+            "value": "https://raw.githubusercontent.com/sanookv/Minimax-H3_Character-Swap_Runpod/main/model_config_h3_character_swap.json"
+        },
+        {
+            "key": "USE_SAGE_ATTENTION",
+            "value": "false"
+        }
+    ],
+    "readmeFile": "RUNPOD_TEMPLATE_README_TH.md"
+}
